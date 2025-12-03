@@ -1,0 +1,766 @@
+/* --- 1. الأنماط الأساسية (Global) --- */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: "Arial", sans-serif; 
+}
+:root {
+    --brand-dark-blue: #1B1F5C;
+    --brand-hero-bg: #F7F3EB;
+    --brand-text-blue: #071a66;
+}
+/* (التعديل: بنثبت الأساس عشان الـ rem يشتغل صح) */
+html {
+    font-size: 16px; /* (ده الطبيعي، 1rem = 16px) */
+    scroll-behavior: smooth; 
+}
+img { max-width: 100%; height: auto; }
+
+/* (تنسيق الأزرار الأساسي + الترانزيشن) */
+.cta-btn, .buy-btn, .sign-in-btn, .cta-button-facility, .contact-btn {
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    font-size: 1rem; /* (وحدنا خط الأزرار) */
+}
+
+/* --- 2. النافبار (Navbar) --- */
+.navbar {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 15px 50px; 
+    background-color: var(--brand-hero-bg);
+    position: relative; 
+    z-index: 1000; 
+}
+.navbar .logo { display: flex; align-items: center; gap: 10px; }
+.logo img { width: 30px; }
+.navbar .logo span {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1.25rem; /* (كان 20px) */
+    color: var(--brand-dark-blue); 
+}
+.main-nav { display: flex; align-items: center; gap: 30px; }
+.main-nav ul { display: flex; gap: 30px; list-style: none; }
+.main-nav ul a {
+    text-decoration: none;
+    color: var(--brand-dark-blue);
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 0.9rem; /* (تعديل) */
+}
+/* (تعديل الأزرار) */
+.sign-in-btn {
+    background-color: white;
+    border: 1px solid var(--brand-dark-blue);
+    color: var(--brand-dark-blue); /* (رجعنا اللون) */
+    border-radius: 25px;
+    padding: 10px 20px;
+}
+/* (ده الهوفر اللي كان ناقص) */
+.sign-in-btn:hover {
+    background-color: var(--brand-dark-blue);
+    color: white;
+}
+/* (الـ "تل شرط" رجعوا) */
+.menu-toggle-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem; 
+    color: var(--brand-dark-blue);
+    cursor: pointer;
+}
+
+/* --- 3. قسم البطل (Hero Section) --- */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 50px 100px 50px;
+    background-color: var(--brand-hero-bg);
+    position: relative; 
+    min-height: 500px;
+    gap: 30px;
+}
+.content-box {
+    flex: 1;
+    max-width: 500px;
+    z-index: 10;
+}
+.content-box h1 { 
+    font-size: 3rem; /* (كان 3rem) */
+    color: var(--brand-text-blue); 
+    margin-bottom: 20px; 
+}
+.content-box p { 
+    font-size: 1.1rem; /* (كان 1.1rem) */
+    color: #203255; 
+    margin-bottom: 30px; 
+    line-height: 1.6; 
+}
+/* (تعديل الأزرار) */
+.cta-btn {
+    background-color: var(--brand-text-blue); /* (رجعنا اللون) */
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+}
+/* (ده الهوفر اللي كان ناقص) */
+.cta-btn:hover {
+    background-color: #0d2a8a; /* (لون أغمق شوية) */
+}
+/* صورة الكلب (طايرة على الكمبيوتر) */
+.dog-float {
+    position: absolute;
+    right: 1px;
+    top: -60px; 
+    width: 567px; 
+    max-width: 50vw;
+    z-index: 5;
+}
+
+/* --- 4. الكاردز (Services Box) --- */
+/* (الكود الجديد بيظبط مكانها بره الهيرو) */
+.services-box {
+    width: 60%;
+    max-width: 900px;
+    background: white;
+    padding: 20px 39px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin: -10px auto 0 auto; 
+    position: relative; 
+    z-index: 20; 
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.service-card {
+    flex: 1;
+    min-width: 200px; 
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.service-card img { width: 40px; }
+.service-card h3 { 
+    font-size: 1rem; /* (كان 16px) */
+    color: var(--brand-dark-blue); 
+    margin: 0; 
+}
+.service-card p { 
+    font-size: 0.75rem; /* (كان 12px) */
+    color: #555; 
+    margin: 0; 
+}
+/* =========================================
+   About Us Section (New Clean Design)
+   ========================================= */
+
+.about-section {
+    background-color: #ffffff; /* خلفية بيضاء سادة زي ما طلبتي */
+    padding: 80px 5%;          /* مسافات مريحة من الجوانب */
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;                 /* مسافة واسعة بين الصورة والكلام */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- تنسيق النصوص عشان تليق بالديزاين --- */
+.about-content {
+    flex: 1;
+    text-align: left;
+}
+
+/* العنوان الكبير (WHO WE ARE) */
+.about-content .section-title {
+    color: #1a1a50;            /* الكحلي الغامق (زي اللوجو والهيدر) */
+    font-size: 2.5rem;
+    font-weight: 800;          /* خط عريض */
+    text-transform: uppercase; /* حروف كابيتال */
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+/* العنوان الفرعي (Hong Kong's Premier...) */
+.about-content .sub-title {
+    color: #e0ac1c;            /* الذهبي/الأصفر (زي الأيقونات) */
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;       /* مسافة بسيطة بين الحروف */
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+/* الفقرة */
+.about-content p {
+    color: #4a4a4a;            /* رمادي غامق للقراءة المريحة */
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* --- تنسيق الصورة --- */
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-image img {
+    width: 400px;              /* حجم مناسب */
+    height: 400px;
+    object-fit: cover;
+    border-radius: 50%;        /* دائرة كاملة */
+    /* شيلنا الإطار الأبيض عشان الخلفية بيضاء خلاص */
+    box-shadow: 20px 20px 0px rgba(224, 172, 28, 0.2); /* ضل خفيف لونه ذهبي عشان يدي شكل مودرن */
+}
+
+/* --- للموبايل (Responsive) --- */
+@media (max-width: 900px) {
+    .about-container {
+        flex-direction: column; /* الكلام والصورة تحت بعض */
+        text-align: center;
+    }
+
+    .about-content {
+        text-align: center;
+    }
+    
+    .about-content .section-title {
+        text-align: center !important; /* تأكيد توسيط العنوان */
+    }
+
+    .about-image img {
+        width: 300px;
+        height: 300px;
+        margin-bottom: 30px;
+        box-shadow: 10px 10px 0px rgba(224, 172, 28, 0.2);
+    }
+}
+
+
+/* --- 5. قسم الباقات (Packages Section) --- */
+/* (ده القسم اللي كان مختفي) */
+.packages-page-content {
+    width: 90%;
+    max-width: 1100px;
+    /* (ده التعديل بتاع "الكاردز فوق البوتن") */
+    /* زودنا المسافة من 60 لـ 100 عشان ندي للكاردز مكانها */
+    margin: 100px auto 40px auto; 
+    background-color: #fff; 
+    padding: 40px 20px 20px 20px; 
+}
+.section-title {
+    text-align: center;
+    font-size: 2.4rem; /* (كان 2.4rem) */
+    font-weight: 800;
+    color: var(--brand-text-blue);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+.package-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 60px;
+    padding: 20px;
+}
+.classic-package {
+    flex-direction: row-reverse;
+    
+}
+.custom-package {
+    flex-direction: row-reverse;
+}
+.package-visual {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; 
+    overflow: hidden; 
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.package-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.package-details h3 { 
+    font-size: 1.35rem; /* (كان 1.35rem) */
+    color: #07215a; 
+    margin-bottom: 10px; 
+}
+.package-details p { 
+    font-size: 1rem; /* (كان 1rem) */
+    color: #203255; 
+    line-height: 1.5; 
+    max-width: 500px; 
+    margin-bottom: 15px; 
+}
+/* (تعديل الأزرار) */
+.buy-btn {
+    background-color: var(--brand-text-blue); /* (رجعنا اللون) */
+    color: #fff;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+}
+/* (ده الهوفر اللي كان ناقص) */
+.buy-btn:hover {
+    background-color: #0d2a8a; /* (لون أغمق شوية) */
+}
+
+/* --- 6. قسم المرافق (Facilities) --- */
+/* (ده القسم اللي كان مختفي) */
+.facilities-page-content {
+    background-color: #f7f3f0;
+    padding: 60px 20px;
+    text-align: center;
+}
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 40px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 60px;
+}
+.facility-item { text-align: center; padding: 0 10px; }
+.facility-item img { width: 150px; margin-bottom: 15px; }
+.facility-item h3 { 
+    font-size: 1.2rem; /* (كان 1.2rem) */
+    color: #0b1a3d; 
+    margin-bottom: 10px; 
+    font-weight: bold; 
+}
+.facility-item p { 
+    font-size: 0.95rem; /* (كان 0.95rem) */
+    color: #555; 
+    line-height: 1.5; 
+}
+.schedule-btn-container { margin-top: 40px; }
+.cta-button-facility {
+    display: inline-block; 
+    background-color: #0b1a3d;
+    color: white;
+    font-size: 1.25rem; /* (كان 1.25rem) */
+    font-weight: 700;
+    padding: 18px 45px; 
+    border-radius: 40px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.cta-button-facility:hover {
+    background-color: #071a66;
+}
+
+/* --- 7. قسم الخصم (Discount) --- */
+/* (ده القسم اللي كان مختفي ومتعدل) */
+.discount-cta-section {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* (التعديل: خلينا الكلام في النص) */
+    padding: 60px 40px;
+    background-color: var(--brand-text-blue);
+    color: white;
+    gap: 30px;
+    position: relative; /* (عشان صورة إيد الكلب) */
+    overflow: hidden; /* (عشان الصورة متطلعش بره) */
+}
+/* (التعديل: كود صورة إيد الكلب) */
+.dog-paw-visual {
+    position: absolute;
+    left: -20px; /* (قللنا المسافة عشان تبان) */
+    top: -20px;  /* (قللنا المسافة عشان تبان) */
+    height: 110%; /* (ده حجمها في الكمبيوتر) */
+    width: auto;
+    opacity: 0.15; /* (زودنا الوضوح شوية) */
+    z-index: 1;
+    pointer-events: none; /* (عشان ميتداسش عليه) */
+    transition: height 0.3s, left 0.3s, opacity 0.3s; /* (عشان تصغر بنعومة) */
+}
+.discount-content { 
+    max-width: 500px;
+    text-align: center; /* (التعديل: خلينا الكلام في النص) */
+    z-index: 2; /* (عشان يبقى فوق صورة الكلب) */
+    position: relative;
+}
+.discount-content h2 { 
+    font-size: 2rem; /* (كان 2rem) */
+    margin-bottom: 15px; 
+}
+.discount-content p { 
+    font-size: 1rem; /* (تعديل) */
+    margin-bottom: 25px; 
+    line-height: 1.5; 
+}
+.email-signup-form { 
+    display: flex; 
+    max-width: 350px; 
+    margin: 0 auto 20px auto; /* (عشان ييجي في النص) */
+}
+.email-signup-form input { 
+    flex-grow: 1; 
+    border: none; 
+    padding: 12px 20px; 
+    font-size: 1rem; /* (كان 1rem) */
+    outline: none; 
+    border-radius: 30px 0 0 30px;
+}
+.email-signup-form button { 
+    background-color: #f0c34e; 
+    border: none; 
+    padding: 10px 20px; 
+    font-size: 1.5rem; /* (كان 1.5rem) */
+    color: var(--brand-text-blue); 
+    cursor: pointer; 
+    border-radius: 0 30px 30px 0;
+}
+.contact-btn { 
+    background-color: transparent; 
+    border: 2px solid white; 
+    color: white; 
+    padding: 10px 25px; 
+    border-radius: 30px; 
+}
+.contact-btn:hover {
+    background-color: white;
+    color: var(--brand-text-blue);
+}
+
+/* --- 8. الفوتر (Footer) --- */
+/* (ده القسم اللي كان مختفي) */
+.main-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: #f7f3f0;
+    flex-wrap: wrap; /* (للتجاوبية) */
+    gap: 20px;
+}
+.logo-footer span { 
+    font-size: 1.5rem; /* (كان 1.5rem) */
+    color: var(--brand-dark-blue); 
+    font-weight: bold; 
+}
+.footer-nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* (للتجاوبية) */
+}
+.footer-nav a { 
+    color: var(--brand-dark-blue); 
+    text-decoration: none; 
+    font-size: 0.9rem; /* (تعديل) */
+}
+/* --- 7. قسم الخصم (Discount) --- */
+
+/* --- 7. قسم الخصم (Discount) --- */
+/* (تعديل: زيادة وضوح "إيد الكلب" بشكل كبير) */
+
+.dog-paw-visual {
+    position: absolute;
+    left: 25px; 
+    top: -150px; 
+    height: 155%; 
+    width: auto;
+    
+    /* 🔥🔥 التعديل هنا اهو 🔥🔥 */
+    /* خلينا الوضوح 50% بدل 15% */
+    opacity: 1; 
+    
+    z-index: 1;
+    pointer-events: none; 
+    transition: height 0.3s, left 0.3s, opacity 0.3s;
+}
+
+
+/*
+==================================================
+🎉🎉  كود التجاوبية (الموبايل والتابلت) 🎉🎉
+==================================================
+*/
+
+/* شاشات التابلت (أقل من 992px) */
+@media (max-width: 992px) {
+
+    /* (التعديل الأهم: تصغير كل الخطوط مرة واحدة) */
+    html {
+        font-size: 14px; /* (بدل 16px، كله هيصغر بنسبة 12.5%) */
+    }
+
+    .navbar { padding: 15px 30px; }
+
+    /* 1. النافبار (بيتحول لزرار ☰) */
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 75px; 
+        left: 0;
+        width: 100%;
+        background-color: var(--brand-hero-bg);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    .main-nav ul {
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+        text-align: center;
+    }
+    .sign-in-btn {
+        margin-top: 20px;
+        width: 80%;
+        max-width: 300px;
+    }
+    .menu-toggle-btn {
+        display: block;
+    }
+    .main-nav.mobile-active {
+        display: flex;
+    }
+
+    /* 2. تعديل الهيرو: (الكلب فوق الكلام) */
+    .hero-section {
+        flex-direction: column-reverse; /* (الكلب الأول بعدين الكلام) */
+        text-align: center;
+        padding: 40px 20px 20px 20px; 
+        margin-bottom: 100px;
+    }
+    
+   .dog-float {
+    display: block; 
+    position: relative; 
+    width: 90%; 
+    max-width: 400px;
+    top: 0; 
+    /* right: 0; (السطر ده مكنش شغال مع position: relative) */
+    margin-top: 10px;
+
+    /* --- 🔥🔥 الإضافة هنا اهي 🔥🔥 --- */
+    margin-left: auto;  /* (ده بيزق الكلب لليمين) */
+    margin-right: 0;   /* (وده بيثبته على اليمين) */
+}
+    }
+    
+    .content-box { max-width: 100%; }
+    
+    /* 3. تعديل إيد الكلب (بتصغر) */
+    /* شاشات التابلت (أقل من 992px) */
+@media (max-width: 992px) {
+    
+    .dog-paw-visual {
+        height: 110%; 
+        left: -50px;
+        opacity: 1; /* (نفس القيمة العالية) */
+    }
+
+    /* ... (باقي أكواد التابلت بتاعتك هنا) ... */
+}
+
+
+/* شاشات الموبايل (أقل من 768px) */
+@media (max-width: 760px) {
+
+    .dog-paw-visual {
+        height: 100%; 
+        left: -70px;
+        opacity: 1; /* (نفس القيمة العالية) */
+    }
+    
+    /* ... (باقي أكواد الموبايل بتاعتك هنا) ... */
+}
+
+
+/* شاشات الموبايل الصغيرة (أقل من 480px) */
+@media (max-width: 480px) {
+
+    .dog-paw-visual {
+        height: 80%; 
+        left: -90px; 
+        opacity: 1; /* (نفس القيمة العالية) */
+    }
+
+    /* ... (باقي أكواد الموبايل الصغير بتاعتك هنا) ... */
+}
+    
+
+
+
+/* شاشات الموبايل (أقل من 768px) */
+@media (max-width: 760px) {
+
+    /* (التعديل الأهم: تصغير كل الخطوط أكتر) */
+    html {
+        font-size: 12px; /* (كله هيصغر أكتر) */
+    }
+
+    /* 4. تعديل الباقات (تحت بعض) */
+    .package-card,
+    .classic-package {
+        flex-direction: column;
+        text-align: center;
+    }
+    .package-visual {
+        width: 150px; 
+        height: 150px;
+    }
+    
+    /* 5. تعديل الكاردز (تحت بعض) */
+    .services-box {
+        flex-direction: column; 
+        gap: 15px;
+        width: 90%; 
+        margin-top: -50px; 
+    }
+    
+    /* (ده التعديل بتاع "تصغير كلام الكاردز") */
+    .service-card h3 {
+        font-size: 1.1rem; /* (بنكبره شوية عن الأساسي عشان يتماشى مع 12px) */
+    }
+    .service-card p {
+        font-size: 0.9rem; /* (بنكبره شوية عن الأساسي) */
+    }
+    
+    .packages-page-content {
+        margin-top: 40px; 
+        padding-top: 20px;
+    }
+
+    /* 6. تعديل المرافق */
+    .facilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 7. تعديل الفوتر */
+    .main-footer {
+        justify-content: center; 
+    }
+    
+    /* 8. تعديل إيد الكلب (بتصغر أكتر) */
+    /* شاشات التابلت (أقل من 992px) */
+@media (max-width: 992px) {
+    
+    /* (تعديل: إظهار إيد الكلب في التابلت) */
+    .dog-paw-visual {
+        height: 110%; 
+        left: -50px;  /* (حركناها شمال شوية) */
+        opacity: 1; 
+    }
+
+    /* ... (باقي أكواد التابلت بتاعتك هنا) ... */
+}
+
+
+/* شاشات الموبايل (أقل من 768px) */
+@media (max-width: 760px) {
+
+    /* (تعديل: إظهار إيد الكلب في الموبايل) */
+    .dog-paw-visual {
+            height: 122%;
+            left: -67px;
+            top: -68px;
+        
+    }
+    
+    /* ... (باقي أكواد الموبايل بتاعتك هنا) ... */
+}
+
+
+/* شاشات الموبايل الصغيرة (أقل من 480px) */
+@media (max-width: 480px) {
+
+    /* (تعديل: إظهار إيد الكلب في الموبايل الصغير) */
+    .dog-paw-visual {
+        height: 80%; 
+        left: -90px; 
+        opacity: 0.1;
+    }
+
+    /* ... (باقي أكواد الموبايل الصغير بتاعتك هنا) ... */
+}
+}
+
+/* شاشات الموبايل الصغيرة (أقل من 480px) */
+@media (max-width: 480px) {
+
+    /* (التعديل الأهم: تصغير كل الخطوط أكتر وأكتر) */
+    html {
+        font-size: 11px; /* (كله هيصغر أكتر حاجة) */
+    }
+
+    .facilities-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .discount-cta-section {
+        text-align: center;
+    }
+    .email-signup-form {
+        max-width: 100%;
+    }
+    
+    .dog-paw-visual {
+        height: 50%; 
+        left: -150px;
+    }
+}
+/* --- كود الكوبي رايتس (الملخص) --- */
+.footer-copyright {
+    width: 100%; /* (بياخد العرض كله) */
+    text-align: center; /* (بيجيب الكلام في النص) */
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd; /* (خط فاصل خفيف) */
+    font-size: 0.9rem; /* (خط أصغر) */
+    color: #777; /* (لون رمادي) */
+}
+/* =========================================
+   Fix Spacing & Layout (Clean Up Chaos)
+   ========================================= */
+
+/* 1. زيادة المسافة تحت قسم About */
+.about-section {
+    /* مسافة داخلية كبيرة عشان النفس */
+    padding-top: 100px;
+    padding-bottom: 100px; 
+    /* خط فاصل خفيف جداً من تحت عشان يفصل القسمين عن بعض */
+    border-bottom: 1px solid #eee; 
+}
+
+/* 2. تظبيط بداية قسم Packages */
+#packages {
+    /* مسافة من فوق عشان العنوان ياخد راحته */
+    padding-top: 80px; 
+    position: relative;
+}
+
+/* 3. جعل عنوان PACKAGES مميز وواضح */
+#packages .section-title {
+    text-align: center;      /* توسيط العنوان */
+    font-size: 3rem;         /* تكبير الخط */
+    color: #1a1a50;          /* اللون الكحلي */
+    margin-bottom: 60px;     /* مسافة كبيرة بين العنوان وكروت الباقات */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 4. تحسين شكل كروت الباقات عشان متبقاش لازقة في بعض */
+.package-card {
+    margin-bottom: 80px;     /* مسافة كبيرة بين كل باقة والتانية */
+}
